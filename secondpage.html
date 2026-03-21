@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funded Trader Roadmap - Strategy Building</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f9fc;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #0b5ed7;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #333;
+        }
+
+        p {
+            margin: 12px 0;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-top: 25px;
+        }
+
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        .highlight {
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .nav {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #1a73e8;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0b5ed7;
+        }
+
+        .pages {
+            display: flex;
+            gap: 10px;
+        }
+
+        .page-number {
+            padding: 8px 14px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .active {
+            background: #1a73e8;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Chapter 3 - How to Build Your Own Trading Strategy From Scratch</h1>
+
+    <p>Before we start building a strategy, it is very important to understand the structure behind every strategy.</p>
+
+    <p>No matter whether you use ICT, Support & Resistance, Supply & Demand, or indicators — every profitable strategy follows the same basic structure.</p>
+
+
+    <div class="box">
+        <h2>The Skeleton of a Strategy</h2>
+
+        <p>Every strategy has 3 main parts:</p>
+
+        <ul>
+            <li><b>Bias</b> – Decide in which direction the market is more likely to go.</li>
+            <li><b>POI (Point of Interest)</b> – The area where you expect the market to react.</li>
+            <li><b>Entry and Exit Rules</b> – Confirmation, stop loss, take profit, and risk-reward.</li>
+        </ul>
+
+        <p>If these three things are clear, you already have the foundation of a trading strategy.</p>
+    </div>
+
+
+    <div class="box">
+        <h2>Types of Trading Strategies</h2>
+
+        <h3>1. Mechanical Strategy</h3>
+        <p>In a mechanical strategy, everything is already fixed. You don’t need to think too much during the session. You just wait for the conditions to match your rules and then execute the trade.</p>
+
+        <ul>
+            <li>If price is above 50 EMA → Buy bias</li>
+            <li>Wait for liquidity sweep</li>
+            <li>Entry after market structure shift</li>
+            <li>Stop loss at last swing</li>
+            <li>Target = 1:2 risk-reward</li>
+        </ul>
+
+        <h3>2. Discretionary Strategy</h3>
+        <p>In a discretionary strategy, some rules are fixed but some decisions depend on your experience. This type of strategy works well in the long term but is harder for beginners.</p>
+    </div>
+
+
+    <div class="box">
+        <h2>How to Build Your Strategy Step by Step</h2>
+
+        <h3>Step 1 – Choose One Asset</h3>
+        <p>Do not trade multiple assets in the beginning. Trade only one asset and understand how it moves.</p>
+
+        <h3>Step 2 – Choose One Session</h3>
+        <p>For example: London session or New York session. Trading only one session makes your strategy more consistent.</p>
+
+        <h3>Step 3 – Decide the Type of Strategy</h3>
+        <p>Choose one: Mechanical (best for beginners) or Discretionary (better after experience).</p>
+    </div>
+
+
+    <div class="box">
+        <h2>How to Build a Mechanical Strategy</h2>
+
+        <h3>1. Bias</h3>
+        <ul>
+            <li>If price is above 50 EMA → Buy bias</li>
+            <li>If price is below 50 EMA → Sell bias</li>
+            <li>If London open price is above previous day high → Buy bias</li>
+            <li>If price breaks previous session low → Sell bias</li>
+        </ul>
+
+        <h3>2. POI (Point of Interest)</h3>
+        <p>You can use:</p>
+        <ul>
+            <li>Liquidity sweep</li>
+            <li>Support and resistance</li>
+            <li>Supply and demand zones</li>
+            <li>Previous day high/low</li>
+            <li>Order blocks</li>
+        </ul>
+
+        <h3>3. Entry and Exit Rules</h3>
+        <ul>
+            <li>Entry after confirmation (MSS / candle pattern / reaction)</li>
+            <li>Stop loss at last swing</li>
+            <li>Target = 1:2 risk-reward</li>
+        </ul>
+    </div>
+
+
+    <div class="highlight">
+        <b>Important Truth:</b> A profitable trader is not someone who has the best strategy. A profitable trader is someone who follows one strategy consistently without changing it every week.
+    </div>
+
+
+    <div style="margin-top:70px; text-align:center;">
+
+        <a href="firstpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#1f2937; color:white; text-decoration:none; border-radius:8px;">Previous</a>
+
+        <a href="firstpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">1</a>
+        <a href="secondpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#22c55e; color:rgb(0, 0, 0); text-decoration:none; border-radius:8px;">2</a>
+        <a href="thirdpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:white; text-decoration:none; border-radius:8px;">3</a>
+        <a href="fourthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:rgb(255, 255, 255); text-decoration:none; border-radius:8px;">4</a>
+        <a href="fifthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#022c22; color:#ffffff; text-decoration:none; border-radius:8px;">5</a>
+
+        <a href="thirdpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#22c55e; color:#022c22; text-decoration:none; border-radius:8px; font-weight:bold;">Next</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
