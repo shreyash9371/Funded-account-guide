@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Log In – Funded Trader Roadmap</title>
+
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --card: #111810;
+    --green: #00e676;
+    --green-dim: #00c853;
+    --text: #e8f5e9;
+    --muted: #6a8f72;
+    --border: #1e3323;
+    --error: #ff5252;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,230,118,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeUp 0.5s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .logo {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 32px;
+    display: block;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+  .field { margin-bottom: 20px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  input {
+    width: 100%;
+    background: #0d1510;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus { border-color: var(--green); }
+  input::placeholder { color: #2e4a36; }
+  .btn {
+    width: 100%;
+    background: var(--green);
+    color: #0a0f0d;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: var(--green-dim); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .footer-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  .footer-text a { color: var(--green); text-decoration: none; font-weight: 500; }
+  .msg {
+    font-size: 13px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .msg.error { background: rgba(255,82,82,0.1); border: 1px solid rgba(255,82,82,0.3); color: var(--error); display: block; }
+  .msg.success { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); color: var(--green); display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="logo">Funded Trader Roadmap</span>
+  <h1>Welcome Back</h1>
+  <p class="subtitle">Log in to access your guide.</p>
+  <div class="msg" id="msg"></div>
+  <div class="field">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="you@email.com" />
+  </div>
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Your password" />
+  </div>
+  <button class="btn" id="loginBtn" onclick="handleLogin()">Log In</button>
+  <p class="footer-text">Don't have an account? <a href="signup.html">Sign Up</a></p>
+  <p style="text-align:center; font-size:13px; color:#6a8f72; margin-top:16px;">
+  Forgot your password? 
+  <a href="https://discord.gg/XQdcwG3E" target="_blank" style="color:#00e676; text-decoration:none; font-weight:bold;">Contact us on Discord</a>
+</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const { createClient } = supabase;
+  const sb = createClient(
+    'https://issmkensdidzbwepleci.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzc21rZW5zZGlkemJ3ZXBsZWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNjI2MDMsImV4cCI6MjA4OTczODYwM30.pxsH5PVfbIF30w1NTSyEdWtumBmb9DyR0v8Kb72lg2w'
+  );
+
+  function showMsg(text, type) {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+  }
+
+  async function handleLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = document.getElementById('loginBtn');
+
+    if (!email || !password) { showMsg('Please fill in all fields.', 'error'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Logging in...';
+
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      showMsg('Invalid email or password.', 'error');
+      btn.disabled = false;
+      btn.textContent = 'Log In';
+      return;
+    }
+
+    // Check status in profiles table
+    const { data: profile } = await sb.from('profiles').select('approved').eq('id', data.user.id).single();
+
+    if (!profile) {
+        showMsg('Profile not found. Please sign up again.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+        return;
+    }
+
+    if (profile.approved === true) {
+        window.location.href = 'firstpage.html';
+    } else {
+        window.location.href = 'pending.html';
+    }
+  }
+</script>
+</body>
+</html>

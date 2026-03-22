@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Permission Pending – Funded Trader Roadmap</title>
+
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --card: #111810;
+    --green: #00e676;
+    --text: #e8f5e9;
+    --muted: #6a8f72;
+    --border: #1e3323;
+    --yellow: #ffd740;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,215,64,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 56px 40px;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    animation: fadeUp 0.5s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .icon {
+    width: 72px; height: 72px;
+    background: rgba(255,215,64,0.1);
+    border: 1px solid rgba(255,215,64,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 32px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,64,0.2); }
+    50% { box-shadow: 0 0 0 12px rgba(255,215,64,0); }
+  }
+  .logo {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+    display: block;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: var(--yellow);
+  }
+  p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .steps {
+    background: #0d1510;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: left;
+    margin: 28px 0;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    background: var(--border);
+    color: var(--green);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .refresh-btn {
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .refresh-btn:hover { background: rgba(0,230,118,0.08); }
+  .logout {
+    display: block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .logout:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="logo">Funded Trader Roadmap</span>
+  <div class="icon">⏳</div>
+  <h1>Permission Pending</h1>
+  <p>Your account has been created successfully. Access to the guide is being reviewed.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <span>Make your payment of <strong style="color:var(--text)">₹150</strong> via UPI and send the screenshot to us on Reddit or Instagram.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <span>We will verify your payment and approve your account within a few hours.</span>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <span>Once approved, log in again and you will get instant access to the full guide.</span>
+    </div>
+    <div style="margin-top:16px; padding-top:16px; border-top:1px solid #1e3323;">
+      <p style="font-size:13px; color:#6a8f72; margin:0 0 8px 0;">Have a question about your payment?</p>
+      <a href="https://discord.gg/XQdcwG3E" target="_blank" style="display:inline-flex; align-items:center; gap:8px; color:#00e676; font-size:13px; text-decoration:none; font-weight:bold;">
+        <span>💬</span> Contact us on Discord
+      </a>
+    </div>
+  </div>
+
+  <button class="refresh-btn" onclick="checkStatus()">Check Access Status</button>
+  <span class="logout" onclick="logout()">Log out</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const { createClient } = supabase;
+  const sb = createClient(
+    'https://issmkensdidzbwepleci.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzc21rZW5zZGlkemJ3ZXBsZWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNjI2MDMsImV4cCI6MjA4OTczODYwM30.pxsH5PVfbIF30w1NTSyEdWtumBmb9DyR0v8Kb72lg2w'
+  );
+
+  // Check if user is actually logged in
+  async function init() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { window.location.href = 'login.html'; return; }
+  }
+  init();
+
+  async function checkStatus() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { window.location.href = 'login.html'; return; }
+    const { data: profile } = await sb.from('profiles').select('approved').eq('id', session.user.id).single();
+    if (profile && profile.approved === true) {
+      window.location.href = 'firstpage.html';
+    } else {
+      alert('Your access is still pending. Please wait for approval.');
+    }
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    window.location.href = 'login.html';
+  }
+</script>
+</body>
+</html>
