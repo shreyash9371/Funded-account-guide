@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funded Trader Roadmap - How Traders Pass Funded Accounts</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f7f9fc;
+    color:#222;
+    line-height:1.7;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:36px;
+    color:#16a34a;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-top:40px;
+    color:#000000;
+}
+
+h3{
+    margin-top:25px;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    margin-top:25px;
+}
+
+.highlight{
+    background:#e8f0fe;
+    padding:18px;
+    border-radius:10px;
+    margin-top:25px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin:6px 0;
+}
+
+.nav{
+    margin-top:60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#1a73e8;
+    color:white;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0b5ed7;
+}
+
+.pages{
+    display:flex;
+    gap:10px;
+}
+
+.page-number{
+    padding:8px 14px;
+    background:white;
+    border-radius:6px;
+    border:1px solid #ddd;
+    cursor:pointer;
+}
+
+.active{
+    background:#1a73e8;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- TOP NAV BAR -->
+<div style="position:fixed; top:0; left:0; right:0; height:56px; background:#ffffff; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:1000;">
+  
+  <!-- Menu Button (left) -->
+  <button onclick="openPanel()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">☰ Menu</button>
+
+  <!-- Title (center) -->
+  <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:15px; color:#16a34a;">Funded Trader Roadmap</span>
+
+  <!-- Logout Button (right) -->
+  <button onclick="handleLogout()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">Log Out</button>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closePanel()" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:1001;"></div>
+
+<!-- SIDE PANEL -->
+<div id="sidePanel" style="position:fixed; top:0; left:-320px; width:300px; height:100%; background:#ffffff; border-right:1px solid #e2e8f0; z-index:1002; transition:left 0.3s ease; padding:0; box-shadow:4px 0 20px rgba(0,0,0,0.08);">
+  
+  <!-- Panel Header -->
+  <div style="padding:20px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between;">
+    <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:15px; color:#16a34a;">Chapters</span>
+    <button onclick="closePanel()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">✕</button>
+  </div>
+
+  <!-- Chapter Links -->
+  <div style="padding:12px 0;">
+
+    <a href="firstpage.html#ch1" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">01</span> My Trading Journey
+    </a>
+
+    <a href="firstpage.html#ch2" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">02</span> What Trading Actually Is
+    </a>
+
+    <a href="secondpage.html#ch3" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">03</span> How to Build Your Own Trading Strategy
+    </a>
+
+    <a href="thirdpage.html#ch4" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">04</span> How to Properly Backtest
+    </a>
+
+    <a href="fourthpage.html#ch5" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">05</span> How Traders Actually Pass Funded Accounts
+    </a>
+
+    <a href="fifthpage.html#ch6" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">06</span> Realistic Expectations From a Trading Strategy
+    </a>
+    <div style="margin:16px 12px 0 12px; border-top:1px solid #1e3a5f; padding-top:16px;">
+    <a href="https://discord.gg/XQdcwG3E" target="_blank" style="display:flex; align-items:center; gap:10px; padding:12px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#00b4d8; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;" onmouseover="this.style.background='#1e3a5f'; this.style.borderLeft='3px solid #00b4d8';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent';">
+        <span style="font-size:18px;">💬</span> Join Discord — Get Support
+    </a>
+    </div>
+  </div>
+</div>
+
+
+<div class="container" style="margin-top:56px;">
+
+<h1>Chapter 5 - How Traders Actually Pass Funded Accounts</h1>
+
+<p>Most traders fail funded accounts not because their strategy is bad, but because their risk management is wrong.</p>
+
+<p>So before trying to pass a funded account, you must understand the mathematics behind it.</p>
+
+
+<div class="box">
+<h2>Understanding the Rules of a Funded Account</h2>
+
+<ul>
+<li>Maximum drawdown = 10%</li>
+<li>Daily drawdown = 5%</li>
+<li>Phase 1 profit target = 8%</li>
+<li>Phase 2 profit target = 5%</li>
+</ul>
+
+
+<h3>Total Profit Required = 13%</h3>
+</div>
+
+
+<div class="box">
+<h2>How Much Return Do You Need From the Market?</h2>
+
+<h3>If You Risk 1% Per Trade</h3>
+<p>You need 13R return from the market to pass both phases.</p>
+
+<h3>If You Risk 2% Per Trade</h3>
+<p>You only need 6.5R return from the market.</p>
+
+<p>At first, 6.5R looks much easier than 13R. Especially if your strategy gives an average of 3–4R per month.</p>
+</div>
+
+
+<div class="box">
+<h2>The Problem With 2% Risk Per Trade</h2>
+
+<p>If you risk 2% per trade and you get 5 consecutive losses, the account can be lost very quickly.</p>
+
+<p>So the question is:</p>
+
+<h3>What is the solution?</h3>
+</div>
+
+
+<div class="box">
+<h2>The Real Solution – Outer Risk Management</h2>
+
+<p>Instead of risking everything on one attempt, you control the risk outside the account.</p>
+
+<p>Let’s assume the price of a $5,000 funded account is $30.</p>
+
+<p>Instead of buying only one account, first collect <b>3 times the cost</b>.</p>
+
+<ul>
+<li>Account price = $30</li>
+<li>3 attempts = $90</li>
+</ul>
+
+<p>Once you have $90, you can buy the account one by one:</p>
+
+<ul>
+<li>If the first attempt fails → buy the second</li>
+<li>If the second attempt fails → buy the third</li>
+<li>when the third attempt passes → you are funded</li>
+</ul>
+</div>
+
+
+<div class="box">
+<h2>Why This Strategy Works</h2>
+
+<p>One account gives you only 10% drawdown to make 8% profit.</p>
+
+<p>But if you plan 3 attempts properly, you are basically giving yourself more room to succeed while still controlling risk.
+    means you are getting 30% max DD to blow 90$ which means blowing 3 account which is rare if you have a strategy which makes 3-4R per month averagely.
+</p>
+
+<p>This is not gambling. This is calculated risk.</p>
+</div>
+
+
+<div class="box">
+<h2>Important Condition</h2>
+
+<p>This plan only works if your strategy is already tested.</p>
+
+<ul>
+<li>At least 1 year of backtested data</li>
+<li>Stable win rate</li>
+<li>Consistent risk-reward</li>
+</ul>
+
+<p>If you don’t have proper data, then even 10 attempts will not help.</p>
+</div>
+
+
+<div class="highlight">
+<b>Important Lesson:</b> Traders who pass funded accounts are not lucky. They simply understand risk, follow a plan, and trust the data of their strategy.
+</div>
+
+
+
+
+<div style="margin-top:70px; text-align:center;">
+
+        <a href="thirdpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#1f2937; color:white; text-decoration:none; border-radius:8px;">Previous</a>
+
+        <a href="firstpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">1</a>
+        <a href="secondpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:rgb(255, 255, 255); text-decoration:none; border-radius:8px;">2</a>
+        <a href="thirdpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#022c22; color:#ffffff; text-decoration:none; border-radius:8px;">3</a>
+        <a href="fourthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#22c55e; color:#022c22; text-decoration:none; border-radius:8px;">4</a>
+        <a href="fifthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#022c22; color:#ffffff; text-decoration:none; border-radius:8px;">5</a>
+
+        <a href="fifthpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#22c55e; color:#022c22; text-decoration:none; border-radius:8px; font-weight:bold;">Next</a>
+
+</div>
+
+</div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  function openPanel() {
+    document.getElementById('sidePanel').style.left = '0';
+    document.getElementById('overlay').style.display = 'block';
+  }
+  function closePanel() {
+    document.getElementById('sidePanel').style.left = '-320px';
+    document.getElementById('overlay').style.display = 'none';
+  }
+  async function handleLogout() {
+    const { createClient } = supabase;
+    const sb = createClient(
+      'https://issmkensdidzbwepleci.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzc21rZW5zZGlkemJ3ZXBsZWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNjI2MDMsImV4cCI6MjA4OTczODYwM30.pxsH5PVfbIF30w1NTSyEdWtumBmb9DyR0v8Kb72lg2w'
+    );
+    await sb.auth.signOut();
+    window.location.href = 'login.html';
+  }
+</script>
+</html>

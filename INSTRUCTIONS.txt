@@ -1,0 +1,52 @@
+======================================================
+INSTRUCTIONS — What to add to your existing files
+======================================================
+
+--- 1. In index.html ---
+Change the Buy Now button href to point to signup.html:
+Find:   <button class="btn">Buy Now</button>
+Replace with:
+        <a href="signup.html"><button class="btn">Buy Now</button></a>
+
+Or if it already has an onclick, change it to:
+        onclick="window.location.href='signup.html'"
+
+
+--- 2. In ALL 5 guide pages (firstpage, secondpage, thirdpage, fourthpage, fifthpage) ---
+Add these TWO lines inside the <head> tag (before </head>):
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-guard.js"></script>
+
+That's it! The auth-guard.js will automatically:
+- Check if user is logged in
+- Check if user is approved
+- Redirect to login.html if not logged in
+- Redirect to pending.html if not approved
+- Show the page only if approved
+
+
+--- 3. To APPROVE a user in Supabase ---
+1. Go to supabase.com → your project
+2. Click "Table Editor" in left sidebar
+3. Click the "profiles" table
+4. Find the user's row
+5. Click on their "status" cell
+6. Change "pending" to "approved"
+7. Click Save
+
+That user will now have full access next time they log in.
+
+
+--- 4. Upload these files to your GitHub repo ---
+- signup.html
+- login.html
+- pending.html
+- auth-guard.js
+- (your existing) firstpage.html (with the 2 script lines added)
+- (your existing) secondpage.html (with the 2 script lines added)
+- (your existing) thirdpage.html (with the 2 script lines added)
+- (your existing) fourthpage.html (with the 2 script lines added)
+- (your existing) fifthpage.html (with the 2 script lines added)
+
+======================================================

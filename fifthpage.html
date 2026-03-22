@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funded Trader Roadmap - Realistic Expectations</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth-guard.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f7f9fc;
+    color:#222;
+    line-height:1.7;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:36px;
+    color:#16a34a;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-top:40px;
+    color:#000000;
+}
+
+h3{
+    margin-top:25px;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+    margin-top:25px;
+}
+
+.highlight{
+    background:#e8f0fe;
+    padding:18px;
+    border-radius:10px;
+    margin-top:25px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin:6px 0;
+}
+
+.nav{
+    margin-top:60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#1a73e8;
+    color:white;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0b5ed7;
+}
+
+.pages{
+    display:flex;
+    gap:10px;
+}
+
+.page-number{
+    padding:8px 14px;
+    background:white;
+    border-radius:6px;
+    border:1px solid #ddd;
+    cursor:pointer;
+}
+
+.active{
+    background:#1a73e8;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- TOP NAV BAR -->
+<div style="position:fixed; top:0; left:0; right:0; height:56px; background:#ffffff; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:1000;">
+  
+  <!-- Menu Button (left) -->
+  <button onclick="openPanel()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">☰ Menu</button>
+
+  <!-- Title (center) -->
+  <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:15px; color:#16a34a;">Funded Trader Roadmap</span>
+
+  <!-- Logout Button (right) -->
+  <button onclick="handleLogout()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">Log Out</button>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closePanel()" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:1001;"></div>
+
+<!-- SIDE PANEL -->
+<div id="sidePanel" style="position:fixed; top:0; left:-320px; width:300px; height:100%; background:#ffffff; border-right:1px solid #e2e8f0; z-index:1002; transition:left 0.3s ease; padding:0; box-shadow:4px 0 20px rgba(0,0,0,0.08);">
+  
+  <!-- Panel Header -->
+  <div style="padding:20px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between;">
+    <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:15px; color:#16a34a;">Chapters</span>
+    <button onclick="closePanel()" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">✕</button>
+  </div>
+
+  <!-- Chapter Links -->
+  <div style="padding:12px 0;">
+
+    <a href="firstpage.html#ch1" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">01</span> My Trading Journey
+    </a>
+
+    <a href="firstpage.html#ch2" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">02</span> What Trading Actually Is
+    </a>
+
+    <a href="secondpage.html#ch3" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">03</span> How to Build Your Own Trading Strategy
+    </a>
+
+    <a href="thirdpage.html#ch4" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">04</span> How to Properly Backtest
+    </a>
+
+    <a href="fourthpage.html#ch5" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">05</span> How Traders Actually Pass Funded Accounts
+    </a>
+
+    <a href="fifthpage.html#ch6" onclick="closePanel()" onmouseover="this.style.background='#f0fdf4'; this.style.borderLeft='3px solid #16a34a'; this.style.color='#16a34a';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent'; this.style.color='#1e293b';" style="display:block; padding:14px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#1e293b; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;">
+      <span style="color:#16a34a; font-weight:bold; margin-right:8px;">06</span> Realistic Expectations From a Trading Strategy
+    </a>
+    <div style="margin:16px 12px 0 12px; border-top:1px solid #1e3a5f; padding-top:16px;">
+    <a href="https://discord.gg/XQdcwG3E" target="_blank" style="display:flex; align-items:center; gap:10px; padding:12px 24px; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#00b4d8; text-decoration:none; border-left:3px solid transparent; transition:all 0.2s;" onmouseover="this.style.background='#1e3a5f'; this.style.borderLeft='3px solid #00b4d8';" onmouseout="this.style.background='none'; this.style.borderLeft='3px solid transparent';">
+        <span style="font-size:18px;">💬</span> Join Discord — Get Support
+    </a>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:56px;">
+
+<h1>Chapter 6 - Realistic Expectations From a Trading Strategy</h1>
+
+<p>The reality of trading is very different from what you see on social media.</p>
+
+<p>Many beginners think trading means 20% profit every month, 10R every week, or huge payouts in a few days. But that is not how professional trading actually works.</p>
+
+
+<div class="box">
+<h2>What Good Trading Really Looks Like</h2>
+
+<p>A strong and realistic trading result is:</p>
+
+<h3>3R to 4R per month on average</h3>
+
+<p>Sometimes it can be 5R, sometimes 2R, sometimes break-even. But if your average stays around 3R–4R, that is already very good performance.</p>
+
+<p>If you are able to do this consistently, you are already ahead of most traders.</p>
+</div>
+
+
+<div class="box">
+<h2>The Biggest Mistake Beginners Make</h2>
+
+<p>Most beginners measure success in money.</p>
+
+<ul>
+<li>How much did I make today?</li>
+<li>How much profit did he withdraw?</li>
+<li>How much payout did that trader get?</li>
+</ul>
+
+<p>This is the wrong way to think about trading.</p>
+
+<p>That is why in this guide, the focus is not on money but on performance in R.</p>
+</div>
+
+
+<div class="box">
+<h2>What You Should Measure Instead</h2>
+
+<ul>
+<li>Win Rate (WR)</li>
+<li>Risk-Reward Ratio (RR)</li>
+<li>Results in R multiples</li>
+<li>Expectancy of the system</li>
+<li>Average monthly performance (not daily performance)</li>
+</ul>
+
+<p>When you measure trading using these things, you will get a much more realistic and calm mindset.</p>
+</div>
+
+
+<div class="box">
+<h2>The Truth About Big Payouts on Social Media</h2>
+
+<p>When you see someone posting a $4,000 or $5,000 payout, do not compare yourself with that number.</p>
+
+<p>Because what matters is not the money. What matters is the system behind it.</p>
+
+<p>For example, a trader with a $200,000 funded account can easily withdraw $4,000 in one month. But in terms of performance, that might only be 3R or 4R profit before profit split.</p>
+
+<p>The same 3R on a $5,000 account will look like only $120. The performance is the same — only the account size is different.</p>
+</div>
+
+
+<div class="highlight">
+<b>Important Lesson:</b> Do not compare your money with someone else’s money. Compare your performance with your own performance. If your strategy gives 3R–4R average per month consistently, you are already on the right path.
+</div>
+
+
+<div style="margin-top:70px; text-align:center;">
+
+        <a href="fourthpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#1f2937; color:white; text-decoration:none; border-radius:8px;">Previous</a>
+
+        <a href="firstpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">1</a>
+        <a href="secondpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#1f2937; color:rgb(255, 255, 255); text-decoration:none; border-radius:8px;">2</a>
+        <a href="thirdpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#022c22; color:#ffffff; text-decoration:none; border-radius:8px;">3</a>
+        <a href="fourthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#022c22; color:#ffffff; text-decoration:none; border-radius:8px;">4</a>
+        <a href="fifthpage.html" style="display:inline-block; padding:12px 18px; margin:5px; background:#22c55e; color:#022c22; text-decoration:none; border-radius:8px;">5</a>
+
+        <a href="fifthpage.html" style="display:inline-block; padding:12px 20px; margin:5px; background:#22c55e; color:#022c22; text-decoration:none; border-radius:8px; font-weight:bold;">Next</a>
+
+</div>
+
+</div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  function openPanel() {
+    document.getElementById('sidePanel').style.left = '0';
+    document.getElementById('overlay').style.display = 'block';
+  }
+  function closePanel() {
+    document.getElementById('sidePanel').style.left = '-320px';
+    document.getElementById('overlay').style.display = 'none';
+  }
+  async function handleLogout() {
+    const { createClient } = supabase;
+    const sb = createClient(
+      'https://issmkensdidzbwepleci.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlzc21rZW5zZGlkemJ3ZXBsZWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNjI2MDMsImV4cCI6MjA4OTczODYwM30.pxsH5PVfbIF30w1NTSyEdWtumBmb9DyR0v8Kb72lg2w'
+    );
+    await sb.auth.signOut();
+    window.location.href = 'login.html';
+  }
+</script>
+</html>
