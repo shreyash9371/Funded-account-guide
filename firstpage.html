@@ -80,6 +80,27 @@
     .pagemove{
         text-align: center;
     }
+
+    .logout-btn {
+    background: transparent;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    padding: 10px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+        background-color: #ff4444;
+        border-color: #000000;
+        color: #000000;
+        
+    }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -90,17 +111,15 @@
 <body>
 
 <!-- TOP NAV BAR -->
-<div style="position:fixed; top:0; left:0; right:0; height:56px; background:#ffffff; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:1000;">
+<div style="position:fixed; top:0; left:0; right:0; height:70px; background:#ffffff; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; padding:0 30px; z-index:1000;">
   
   <!-- Menu Button (left) -->
-  <button onclick="openPanel()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">☰ Menu</button>
-
+<button onclick="openPanel()" onmouseover="this.style.background='#16a34a'; this.style.borderColor='#16a34a';" onmouseout="this.style.background='transparent'; this.style.borderColor='#000000';" style="background:transparent; border:2px solid #000000; border-radius:8px; padding:10px 22px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#000000; font-weight:bold; letter-spacing:1px; transition:all 0.2s;">☰ MENU</button>
   <!-- Title (center) -->
-  <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:15px; color:#16a34a;">Funded Trader Roadmap</span>
+  <span style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:25px; color:#16a34a;">Funded Trader Roadmap</span>
 
   <!-- Logout Button (right) -->
-  <button onclick="handleLogout()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:Arial, Helvetica, sans-serif; color:#1e293b;">Log Out</button>
-
+<button class="logout-btn" onclick="handleLogout()">LOG OUT</button>
 </div>
 
 <!-- OVERLAY -->
